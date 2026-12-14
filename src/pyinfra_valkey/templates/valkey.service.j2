@@ -1,0 +1,34 @@
+[Unit]
+Description=Valkey key-value store
+Documentation=https://valkey.io/docs/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User={{ valkey_system_user }}
+Group={{ valkey_system_group }}
+ExecStart={{ valkey_server_binary }} {{ valkey_config_path }}
+TimeoutStartSec=infinity
+TimeoutStopSec=infinity
+UMask=0077
+
+SyslogIdentifier=valkey
+Restart=always
+LimitNOFILE=10032
+
+RuntimeDirectory=valkey
+RuntimeDirectoryMode=0755
+
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes
+
+ProtectSystem=full
+ReadWritePaths={{ valkey_data_dir }}
+ProtectControlGroups=true
+ProtectKernelModules=true
+ProtectKernelTunables=yes
+
+[Install]
+WantedBy=multi-user.target
