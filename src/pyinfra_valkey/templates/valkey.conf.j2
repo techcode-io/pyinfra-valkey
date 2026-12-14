@@ -1,0 +1,4 @@
+# Managed by pyinfra-valkey: local changes are overwritten on the next install().
+{% for key, value in valkey_config.items() -%}
+{{ key }} {{ value }}
+{% endfor -%}
